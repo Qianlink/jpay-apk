@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JPAY USDT ⇄ INR PRO</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #14050a; color: #fff; min-height: 100vh; padding: 14px 14px 86px; display: flex; flex-direction: column; align-items: center; }
+    .app-wrap { width: 100%; max-width: 430px; }
+    .top-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; background: linear-gradient(135deg, #2b0916, #19060d); border: 1.5px solid #e11d48; border-radius: 16px; padding: 12px 14px; box-shadow: 0 6px 20px rgba(225, 29, 72, 0.25); }
+    .logo-txt { font-size: 21px; font-weight: 900; color: #fde047; letter-spacing: 0.8px; text-shadow: 0 2px 10px rgba(253, 224, 71, 0.4); }
+    .pro-badge { background: #e11d48; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 6px; font-weight: 900; }
+    .card { background: #220912; border: 1.5px solid #881337; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; background: #14050a; padding: 5px; border-radius: 12px; border: 1px solid #881337; }
+    .tab { flex: 1; padding: 10px; border: none; border-radius: 9px; background: transparent; color: #fda4af; font-weight: 800; cursor: pointer; }
+    .tab.active { background: #e11d48; color: #fff; }
+    input, select { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1.5px solid #be123c; background: #14050a; color: #fff; font-size: 14px; font-weight: 600; }
+    input::placeholder { color: #fda4af; opacity: 0.7; }
+    input:-webkit-autofill { -webkit-box-shadow: 0 0 0 30px #14050a inset !important; -webkit-text-fill-color: #ffffff !important; }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 10px; background: linear-gradient(90deg, #e11d48, #be123c); color: #fff; font-weight: 900; font-size: 15px; cursor: pointer; }
+    .btn-gold { background: linear-gradient(90deg, #fde047, #f59e0b); color: #14050a; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.3); }
+
+    /* Horizontal Pill Strip (Unique Layout) */
+    .pill-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+    .pill-strip::-webkit-scrollbar { display: none; }
+    .pill-item { flex: 0 0 auto; background: #14050a; border: 1.5px solid #881337; border-radius: 999px; padding: 9px 15px; cursor: pointer; text-align: center; }
+    .pill-item.selected { background: linear-gradient(90deg, #e11d48, #be123c); border-color: #fde047; box-shadow: 0 0 12px rgba(253, 224, 71, 0.3); }
+    .rate-hero { background: #14050a; border: 1.5px dashed #fde047; border-radius: 14px; padding: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .inr-banner { background: linear-gradient(135deg, #9f1239, #e11d48); border: 1.5px solid #fda4af; border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 14px; }
+    .hist-item { background: #14050a; border: 1.5px solid #881337; border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.5; }
+
+    /* Fixed Bottom Navigation Bar */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1f0710; border-top: 1.5px solid #be123c; display: flex; justify-content: space-around; padding: 8px 4px; z-index: 999; }
+    .bnav-btn { background: none; border: none; color: #fda4af; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 10px; border-radius: 10px; }
+    .bnav-btn.active { color: #fde047; background: rgba(225, 29, 72, 0.25); }
+    .bnav-ico { font-size: 18px; }
+    .hidden { display: none !important; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <div class="top-hdr">
+      <div>
+        <div class="logo-txt">👑 JPAY</div>
+        <div style="font-size:13px; font-weight:800; margin-top:2px;">USDT ⇄ INR <span class="pro-badge">VIP</span></div>
+        <div style="font-size:11px; color:#fecdd3;">Express Ruby Desk • 24/7 Payout</div>
+      </div>
+      <a id="top-live-support" href="#" target="_blank" style="display:inline-flex; align-items:center; gap:6px; background:#0284c7; color:#fff; padding:7px 12px; border-radius:20px; font-size:12px; font-weight:800; text-decoration:none;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffffff"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        <span>Live Support</span>
+      </a>
+    </div>
+    <div id="auth-section" class="card">
+      <div class="tabs">
+        <button id="tab-login" class="tab active" onclick="switchAuth('login')">Login</button>
+        <button id="tab-reg" class="tab" onclick="switchAuth('reg')">Register</button>
+      </div>
+
+      <div id="login-form">
+        <input id="login-phone" type="tel" placeholder="Mobile Number" />
+        <input id="login-pass" type="password" placeholder="Password" />
+        <button id="login-submit-btn" class="btn btn-gold" onclick="handleLogin()">Login Now</button>
+        <div style="margin-top:12px; font-size:13px;">
+          <a onclick="openPinModal()" style="color:#fde047; cursor:pointer;">Forgot Password? (Reset via PIN)</a>
+        </div>
+      </div>
+
+      <div id="reg-form" class="hidden">
+        <input id="reg-name" type="text" placeholder="Full Name" />
+        <input id="reg-phone" type="tel" placeholder="Mobile Number" />
+        <input id="reg-pass" type="password" placeholder="Create Password" />
+        <input id="reg-pin" type="password" inputmode="numeric" maxlength="6" placeholder="Create 4-6 Digit Security PIN" />
+        <select id="reg-role">
+          <option value="user">Register as User</option>
+          <option value="agent">Register as Agent</option>
+        </select>
+        <input id="reg-ref" type="text" placeholder="Agent Reference ID (Optional)" style="text-transform:uppercase;" />
+        <button id="reg-submit-btn" class="btn btn-gold" onclick="handleRegister()">Create JPAY Account</button>
+      </div>
+    </div>
+
+    <div id="step1-section" class="hidden">
+      <div class="card">
+        <div style="font-size:11px; color:#fecdd3; font-weight:800; margin-bottom:8px;">1. SWIPE &amp; SELECT FUND CATEGORY</div>
+        <div class="pill-strip">
+          <div id="cat-gaming" class="pill-item selected" onclick="selectFund('gaming')">
+            <div style="font-size:12px; font-weight:800;">🎮 Gaming</div>
+            <div id="disp-r-gaming" style="font-size:15px; font-weight:900; color:#fde047;">₹106</div>
+          </div>
+          <div id="cat-stock" class="pill-item" onclick="selectFund('stock')">
+            <div style="font-size:12px; font-weight:800;">📈 Stock</div>
+            <div id="disp-r-stock" style="font-size:15px; font-weight:900; color:#fde047;">₹117</div>
+          </div>
+          <div id="cat-mix" class="pill-item" onclick="selectFund('mix')">
+            <div style="font-size:12px; font-weight:800;">♻️ Mix</div>
+            <div id="disp-r-mix" style="font-size:15px; font-weight:900; color:#fde047;">₹127</div>
+          </div>
+          <div id="cat-red" class="pill-item" onclick="selectFund('red')">
+            <div style="font-size:12px; font-weight:800;">🔴 Red</div>
+            <div id="disp-r-red" style="font-size:15px; font-weight:900; color:#fde047;">₹145</div>
+          </div>
+        </div>
+
+        <div class="rate-hero">
+          <div>
+            <div id="sel-fund-pill" style="font-size:13px; font-weight:800; color:#fda4af;">Gaming Funds</div>
+            <div id="min-label" style="font-size:11px; color:#fecdd3;">Minimum: 500 USDT</div>
+          </div>
+          <div id="sel-rate-txt" style="font-size:21px; font-weight:900; color:#fde047;">₹106 / USDT</div>
+        </div>
+
+        <input id="usdt-input" type="number" placeholder="Enter USDT Amount" oninput="calcINR()" />
+
+        <div class="inr-banner">
+          <div style="font-size:12px; color:#ffe4e6;">Instant Bank Settlement (INR)</div>
+          <div id="inr-total-txt" style="font-size:28px; font-weight:900;">₹0.00</div>
+        </div>
+
+        <div style="font-size:11px; color:#fecdd3; font-weight:800; margin-bottom:8px;">2. RECEIVING BANK DETAILS</div>
+        <input id="bank-holder" type="text" placeholder="Account Holder Name" />
+        <input id="bank-acc" type="tel" placeholder="Bank Account Number" />
+        <input id="bank-ifsc" type="text" placeholder="IFSC CODE (E.G. SBIN0001234)" style="text-transform:uppercase;" />
+
+        <button class="btn btn-gold" onclick="goToStep2()">Proceed to Deposit &amp; QR →</button>
+      </div>
+    </div>
+    <div id="step2-section" class="card hidden">
+      <button onclick="backToStep1()" style="background:#3b0a1b; color:#fff; border:1px solid #e11d48; padding:7px 12px; border-radius:8px; font-size:12px; margin-bottom:12px;">← Back to Edit Details</button>
+      <div style="font-size:12px; color:#fde047; font-weight:800; margin-bottom:10px;">STEP 2: SEND USDT (TRC-20) &amp; UPLOAD RECEIPT</div>
+
+      <div style="background:#14050a; border-radius:10px; padding:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; font-size:13px;">
+        <div><span style="color:#fda4af; font-size:11px;">Category</span><br/><b id="s2-fund" style="color:#fde047;">Gaming Funds</b></div>
+        <div><span style="color:#fda4af; font-size:11px;">Rate</span><br/><b id="s2-rate" style="color:#fda4af;">₹106 / USDT</b></div>
+        <div><span style="color:#fda4af; font-size:11px;">Deposit USDT</span><br/><b id="s2-usdt">0 USDT</b></div>
+        <div><span style="color:#fda4af; font-size:11px;">Total Payout</span><br/><b id="s2-inr" style="color:#34d399;">₹0.00</b></div>
+      </div>
+
+      <div style="background:#14050a; border-radius:12px; padding:14px; text-align:center; margin-bottom:12px;">
+        <div style="font-size:12px; color:#fde047; font-weight:800; margin-bottom:10px;">SCAN TRC-20 QR CODE</div>
+        <img id="s2-qr-img" src="" alt="TRC20 QR" style="width:170px; height:170px; background:#fff; padding:6px; border-radius:10px; margin-bottom:10px;" />
+        <input id="s2-trc-addr" type="text" readonly style="text-align:center; font-size:12px;" />
+        <button onclick="copyText('s2-trc-addr', 'TRC-20 Address Copied!')" style="background:#3b0a1b; color:#fff; border:1px solid #e11d48; padding:9px 14px; border-radius:8px; font-weight:700; width:100%;">📋 Copy TRC-20 Wallet Address</button>
+      </div>
+
+      <div style="font-size:12px; color:#ffe4e6; margin-bottom:6px;">Upload Payment Screenshot (Mandatory)</div>
+      <input id="usdt-slip-file" type="file" accept="image/*" onchange="previewSlip(this)" />
+      <img id="usdt-slip-preview" src="" style="display:none; width:100%; max-height:180px; object-fit:contain; border-radius:10px; margin-bottom:10px; border:1px solid #fde047;" />
+      <button id="submit-order-btn" class="btn btn-gold" onclick="submitOrder()">✅ Submit Receipt &amp; Generate Token</button>
+    </div>
+
+    <div id="step3-section" class="card hidden" style="text-align:center; border-color:#fde047;">
+      <h2 style="margin:6px 0 12px; color:#fde047;">🎉 Order Submitted!</h2>
+      <div id="s3-timer" style="display:inline-block; background:#3b0a1b; border:1px solid #fde047; color:#fde047; padding:7px 16px; border-radius:20px; font-weight:800; font-size:14px; margin-bottom:14px;">⏳ Settlement Timer: 59:59</div>
+
+      <div style="background:#14050a; border:1px solid #881337; border-radius:10px; padding:12px; font-size:12px; color:#ffe4e6; line-height:1.5; margin-bottom:14px;">
+        🙏 Please stay patient &amp; relaxed. Your INR payout is under fast verification and will be credited to your bank account before the timer ends.
+      </div>
+
+      <div style="background:#14050a; border:1px dashed #fde047; border-radius:12px; padding:14px; margin-bottom:12px;">
+        <div id="s3-token" style="font-size:26px; font-weight:900; color:#fde047; letter-spacing:1px; margin-bottom:8px;">JP-000000</div>
+        <button onclick="copyTokenOnly()" style="background:#3b0a1b; color:#fde047; border:1px solid #e11d48; padding:7px 14px; border-radius:8px; font-weight:800; font-size:12px;">📋 Copy Token Number</button>
+      </div>
+
+      <div style="font-size:15px; margin-bottom:14px;">Estimated Payout: <b id="s3-payout" style="color:#34d399;">₹0.00</b></div>
+      <button class="btn btn-gold" onclick="placeNewOrder()">+ Place New Order</button>
+    </div>
+
+    <div id="track-tab-section" class="card hidden">
+      <div style="font-size:13px; color:#fde047; font-weight:900; margin-bottom:10px;">🔍 TRACK LIVE TOKEN STATUS</div>
+      <input id="search-token-input" type="text" placeholder="ENTER TOKEN (E.G. JP-123456)" style="text-transform:uppercase;" />
+      <button class="btn btn-gold" onclick="checkTokenStatus()">Check Live Status</button>
+      <div id="token-status-result" style="margin-top:12px;"></div>
+    </div>
+
+    <div id="history-tab-section" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div id="history-title" style="font-size:14px; color:#fde047; font-weight:900;">📜 MY DEPOSIT HISTORY</div>
+        <button onclick="refreshHistory()" style="background:#fde047; color:#000; border:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:800;">↻ Refresh</button>
+      </div>
+      <div id="my-history-list" style="color:#fecdd3; font-size:13px;">Loading history...</div>
+    </div>
+
+    <div id="profile-tab-section" class="card hidden">
+      <div style="font-size:14px; color:#fde047; font-weight:900; margin-bottom:10px;">👤 ACCOUNT &amp; AGENT PROFILE</div>
+      <div id="profile-details-box" style="background:#14050a; border:1px solid #881337; border-radius:10px; padding:12px; font-size:13px; line-height:1.7; margin-bottom:12px;"></div>
+      <div id="agent-ref-card" class="hidden" style="background:#14050a; border:1px dashed #fde047; border-radius:10px; padding:12px; margin-bottom:12px;">
+        <div style="font-size:12px; color:#fde047; font-weight:800; margin-bottom:4px;">Your Agent Reference ID: <span id="agent-ref-code" style="color:#34d399; font-size:15px;">AG-000000</span></div>
+        <div style="font-size:11px; color:#fecdd3; margin-bottom:6px;">Share Direct Referral Link with clients:</div>
+        <input id="agent-link-box" type="text" readonly style="font-size:12px;" />
+        <button class="btn btn-gold" onclick="copyText('agent-link-box', 'Agent Referral Link Copied!')">📋 Copy Agent Direct Link</button>
+      </div>
+      <button class="btn" style="background:#991b1b;" onclick="logout()">Logout Account</button>
+    </div>
+  </div>
+
+  <div id="bottom-nav-bar" class="bottom-nav hidden">
+    <button id="bnav-desk" class="bnav-btn active" onclick="switchBottomTab('desk')"><span class="bnav-ico">💱</span><span>Desk</span></button>
+    <button id="bnav-track" class="bnav-btn" onclick="switchBottomTab('track')"><span class="bnav-ico">🔍</span><span>Track</span></button>
+    <button id="bnav-history" class="bnav-btn" onclick="switchBottomTab('history')"><span class="bnav-ico">📜</span><span>History</span></button>
+    <button id="bnav-profile" class="bnav-btn" onclick="switchBottomTab('profile')"><span class="bnav-ico">👤</span><span>Profile</span></button>
+  </div>
+
+  <div id="pin-modal" class="modal hidden">
+    <div class="card" style="width:100%; max-width:360px;">
+      <h3 style="margin:0 0 12px; color:#fde047;">Reset Password via PIN</h3>
+      <input id="fp-phone" type="tel" placeholder="Registered Mobile Number" />
+      <input id="fp-pin" type="password" inputmode="numeric" maxlength="6" placeholder="Your Security PIN" />
+      <input id="fp-newpass" type="password" placeholder="New Password" />
+      <button class="btn btn-gold" onclick="resetPasswordWithPin()">Update Password</button>
+      <button class="btn" style="background:#374151; color:#fff; margin-top:8px;" onclick="closePinModal()">Cancel</button>
+    </div>
+  </div>
+  <script>
+    const RENDER_API = ['https://qianlink-apk', '.onrender', '.com/api/jpay-db'].join('');
+    const TG_BASE = ['https://api', '.telegram', '.org/bot'].join('');
+
+    const defaultCfg = {
+      deskOpen: true,
+      rGaming: 106, mGaming: 500,
+      rStock: 117, mStock: 1000,
+      rMix: 127, mMix: 2000,
+      rRed: 145, mRed: 2500,
+      trcAddr: 'TBMdnk1sTcAx5jb9b129cvkRs6eb9TQzgt',
+      tgLink: ['https://t', '.me/QianLinkpayments'].join(''),
+      botToken: '',
+      chatId: '',
+      qrImg: ''
+    };
+
+    let db = JSON.parse(localStorage.getItem('jp_db') || JSON.stringify({ cfg: defaultCfg, users: [], orders: [] }));
+    db.cfg = Object.assign({}, defaultCfg, db.cfg || {});
+    let currentCat = 'gaming';
+    let timerInterval = null;
+
+    function saveLocal() {
+      try { localStorage.setItem('jp_db', JSON.stringify(db)); } catch(e) {}
+    }
+
+    async function syncFromServer() {
+      try {
+        const res = await fetch(RENDER_API + '?t=' + Date.now());
+        if (res.ok) {
+          const remote = await res.json();
+          if (remote && remote.cfg) {
+            db = Object.assign({}, { cfg: defaultCfg, users: [], orders: [] }, remote);
+            db.cfg = Object.assign({}, defaultCfg, remote.cfg);
+            saveLocal();
+          }
+        }
+      } catch(e) {}
+      applyLiveSettings();
+    }
+
+    async function pushToServer() {
+      saveLocal();
+      try {
+        await fetch(RENDER_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(db)
+        });
+      } catch(e) {}
+    }
+
+    function applyLiveSettings() {
+      const c = db.cfg;
+      const topTg = document.getElementById('top-live-support');
+      if (topTg) topTg.href = c.tgLink || ['https://t', '.me/QianLinkpayments'].join('');
+    }
+
+    const urlRef = new URLSearchParams(window.location.search).get('ref');
+    if (urlRef) localStorage.setItem('jp_ref', urlRef.toUpperCase());
+
+    function switchAuth(mode) {
+      document.getElementById('login-form').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('reg-form').classList.toggle('hidden', mode !== 'reg');
+      document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+      document.getElementById('tab-reg').classList.toggle('active', mode === 'reg');
+      if (mode === 'reg') document.getElementById('reg-ref').value = localStorage.getItem('jp_ref') || '';
+    }
+
+    async function handleRegister() {
+      const btn = document.getElementById('reg-submit-btn');
+      btn.disabled = true; btn.textContent = 'Creating Account...';
+      await syncFromServer();
+      const name = document.getElementById('reg-name').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const pass = document.getElementById('reg-pass').value.trim();
+      const pin = document.getElementById('reg-pin').value.trim();
+      const role = document.getElementById('reg-role').value;
+      const ref = document.getElementById('reg-ref').value.trim().toUpperCase() || 'DIRECT';
+
+      if (!name || !phone || !pass || pin.length < 4) {
+        btn.disabled = false; btn.textContent = 'Create JPAY Account';
+        return alert('Fill all fields & 4-6 digit Security PIN.');
+      }
+      if (db.users.some(u => u.phone === phone)) {
+        btn.disabled = false; btn.textContent = 'Create JPAY Account';
+        return alert('Mobile already registered!');
+      }
+
+      const prefix = role === 'agent' ? 'AG-' : 'JP-';
+      const newUser = {
+        id: prefix + Math.floor(100000 + Math.random() * 900000),
+        name: name, phone: phone, pass: pass, pin: pin, role: role, referredBy: ref
+      };
+      db.users.push(newUser);
+      await pushToServer();
+
+      localStorage.setItem('jp_current_user', JSON.stringify(newUser));
+      btn.disabled = false; btn.textContent = 'Create JPAY Account';
+      initExchange(newUser);
+    }
+
+    async function handleLogin() {
+      const btn = document.getElementById('login-submit-btn');
+      btn.disabled = true; btn.textContent = 'Logging in...';
+      await syncFromServer();
+      const phone = document.getElementById('login-phone').value.trim();
+      const pass = document.getElementById('login-pass').value.trim();
+      const user = db.users.find(u => u.phone === phone && u.pass === pass);
+      btn.disabled = false; btn.textContent = 'Login Now';
+      if (!user) return alert('Wrong Mobile or Password!');
+      localStorage.setItem('jp_current_user', JSON.stringify(user));
+      initExchange(user);
+    }
+    function switchBottomTab(tab) {
+      ['desk', 'track', 'history', 'profile'].forEach(t => {
+        document.getElementById('bnav-' + t).classList.toggle('active', t === tab);
+      });
+      document.getElementById('step1-section').classList.toggle('hidden', tab !== 'desk');
+      document.getElementById('step2-section').classList.add('hidden');
+      document.getElementById('step3-section').classList.add('hidden');
+      document.getElementById('track-tab-section').classList.toggle('hidden', tab !== 'track');
+      document.getElementById('history-tab-section').classList.toggle('hidden', tab !== 'history');
+      document.getElementById('profile-tab-section').classList.toggle('hidden', tab !== 'profile');
+      if (tab === 'history') refreshHistory();
+    }
+
+    function initExchange(user) {
+      applyLiveSettings();
+      const c = db.cfg;
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('bottom-nav-bar').classList.remove('hidden');
+      document.getElementById('step1-section').classList.remove('hidden');
+
+      document.getElementById('profile-details-box').innerHTML =
+        '<div><b>Name:</b> ' + user.name + '</div>' +
+        '<div><b>Account ID:</b> <span style="color:#fde047;">' + user.id + '</span></div>' +
+        '<div><b>Mobile:</b> ' + user.phone + '</div>' +
+        '<div><b>Role:</b> ' + user.role.toUpperCase() + '</div>';
+
+      if (user.role === 'agent') {
+        document.getElementById('agent-ref-card').classList.remove('hidden');
+        document.getElementById('agent-ref-code').textContent = user.id;
+        document.getElementById('agent-link-box').value = window.location.origin + window.location.pathname + '?ref=' + user.id;
+        document.getElementById('history-title').textContent = '📜 AGENT & TEAM DEPOSIT HISTORY';
+      } else {
+        document.getElementById('history-title').textContent = '📜 MY DEPOSIT HISTORY';
+      }
+
+      document.getElementById('disp-r-gaming').textContent = '₹' + c.rGaming;
+      document.getElementById('disp-r-stock').textContent = '₹' + c.rStock;
+      document.getElementById('disp-r-mix').textContent = '₹' + c.rMix;
+      document.getElementById('disp-r-red').textContent = '₹' + c.rRed;
+      selectFund(currentCat);
+    }
+
+    async function refreshHistory() {
+      const box = document.getElementById('my-history-list');
+      box.innerHTML = 'Syncing live status...';
+      await syncFromServer();
+      const savedUser = localStorage.getItem('jp_current_user');
+      if (!savedUser) return;
+      const user = JSON.parse(savedUser);
+
+      let myOrders = [];
+      if (user.role === 'agent') {
+        myOrders = db.orders.filter(o => o.clientId === user.id || o.agentId === user.id || (o.agentInfo && o.agentInfo.includes(user.id)));
+      } else {
+        myOrders = db.orders.filter(o => o.clientId === user.id || o.clientPhone === user.phone);
+      }
+
+      if (!myOrders.length) {
+        box.innerHTML = 'No deposit history found yet.';
+        return;
+      }
+
+      box.innerHTML = myOrders.slice().reverse().map(o => {
+        const dt = o.createdAt ? new Date(o.createdAt).toLocaleString() : '';
+        const isTeam = user.role === 'agent' && o.clientId !== user.id;
+        const cLine = isTeam ? '<div style="color:#fda4af;"><b>Client:</b> ' + o.clientName + ' (' + o.clientId + ')</div>' : '';
+        const stColor = o.status === 'PAID' ? '#34d399' : (o.status === 'REJECTED' ? '#f87171' : '#fde047');
+        const pImg = (o.status === 'PAID' && o.paidSlipUrl) ? '<img src="' + o.paidSlipUrl + '" style="width:100%; max-height:150px; object-fit:contain; border-radius:6px; margin-top:6px; border:1px solid #34d399;" />' : '';
+        const rejNote = (o.status === 'REJECTED') ? '<div style="margin-top:6px; padding:6px 8px; background:#2a0a0a; border:1px solid #ef4444; border-radius:6px; color:#fca5a5; font-size:12px;"><b>❌ Reason:</b> ' + (o.rejectReason || 'Declined by Admin') + '</div>' : '';
+        return '<div class="hist-item" style="border-color:' + stColor + ';"><div style="display:flex; justify-content:space-between;"><b style="color:#fde047;">' + o.token + '</b><span style="font-weight:800; color:' + stColor + ';">' + o.status + '</span></div>' + cLine + '<div><b>' + o.fundName + ':</b> ' + o.usdt + ' USDT → <b style="color:#34d399;">₹' + o.inr + '</b></div><div style="font-size:11px; color:#fecdd3;">' + dt + '</div>' + pImg + rejNote + '</div>';
+      }).join('');
+    }
+    function getCatDetails(cat) {
+      const c = db.cfg;
+      if (cat === 'stock') return { name: 'Stock Funds', rate: c.rStock, min: c.mStock };
+      if (cat === 'mix') return { name: 'Mix Funds', rate: c.rMix, min: c.mMix };
+      if (cat === 'red') return { name: 'Red Funds', rate: c.rRed, min: c.mRed };
+      return { name: 'Gaming Funds', rate: c.rGaming, min: c.mGaming };
+    }
+
+    function selectFund(cat) {
+      currentCat = cat;
+      ['gaming', 'stock', 'mix', 'red'].forEach(k => document.getElementById('cat-' + k).classList.toggle('selected', k === cat));
+      const d = getCatDetails(cat);
+      document.getElementById('sel-rate-txt').textContent = '₹' + d.rate + ' / USDT';
+      document.getElementById('sel-fund-pill').textContent = d.name;
+      document.getElementById('min-label').textContent = 'Minimum: ' + d.min + ' USDT';
+      calcINR();
+    }
+
+    function calcINR() {
+      const d = getCatDetails(currentCat);
+      const amt = Number(document.getElementById('usdt-input').value || 0);
+      document.getElementById('inr-total-txt').textContent = '₹' + (amt * d.rate).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function goToStep2() {
+      const c = db.cfg;
+      if (!c.deskOpen) return alert('Public Desk is currently CLOSED by Admin.');
+      const d = getCatDetails(currentCat);
+      const usdt = Number(document.getElementById('usdt-input').value);
+      const holder = document.getElementById('bank-holder').value.trim();
+      const acc = document.getElementById('bank-acc').value.trim();
+      const ifsc = document.getElementById('bank-ifsc').value.trim().toUpperCase();
+
+      if (!usdt || usdt < d.min) return alert('Minimum deposit for ' + d.name + ' is ' + d.min + ' USDT.');
+      if (!holder || !acc || !ifsc) return alert('Please fill all Bank Account details.');
+
+      const inr = (usdt * d.rate).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('s2-fund').textContent = d.name;
+      document.getElementById('s2-rate').textContent = '₹' + d.rate + ' / USDT';
+      document.getElementById('s2-usdt').textContent = usdt + ' USDT';
+      document.getElementById('s2-inr').textContent = '₹' + inr;
+      document.getElementById('s2-trc-addr').value = c.trcAddr;
+
+      const qrApi = ['https://api', '.qrserver', '.com/v1/create-qr-code/?size=200x200&data='].join('');
+      document.getElementById('s2-qr-img').src = c.qrImg || (qrApi + encodeURIComponent(c.trcAddr));
+
+      document.getElementById('step1-section').classList.add('hidden');
+      document.getElementById('step2-section').classList.remove('hidden');
+    }
+
+    function backToStep1() {
+      document.getElementById('step2-section').classList.add('hidden');
+      document.getElementById('step1-section').classList.remove('hidden');
+    }
+
+    function previewSlip(inp) {
+      const img = document.getElementById('usdt-slip-preview');
+      if (inp.files && inp.files[0]) {
+        const r = new FileReader();
+        r.onload = function(e) { img.src = e.target.result; img.style.display = 'block'; };
+        r.readAsDataURL(inp.files[0]);
+      } else {
+        img.style.display = 'none';
+      }
+    }
+
+    function submitOrder() {
+      const file = document.getElementById('usdt-slip-file').files[0];
+      if (!file) return alert('Please upload Payment Receipt Screenshot first!');
+      const btn = document.getElementById('submit-order-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Submitting... Please wait';
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = async function() {
+          await syncFromServer();
+          const canvas = document.createElement('canvas');
+          const scale = img.width > 420 ? (420 / img.width) : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const slipData = canvas.toDataURL('image/jpeg', 0.65);
+
+          const d = getCatDetails(currentCat);
+          const usdt = Number(document.getElementById('usdt-input').value);
+          const inr = (usdt * d.rate).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          const token = 'JP-' + Math.floor(100000 + Math.random() * 900000);
+          const user = JSON.parse(localStorage.getItem('jp_current_user') || '{}');
+          const refAgent = db.users.find(u => u.id === user.referredBy);
+          const agentId = user.role === 'agent' ? user.id : (user.referredBy || 'DIRECT');
+          const agentText = user.role === 'agent'
+            ? (user.name + ' (' + user.id + ' - Self Agent)')
+            : (refAgent ? (refAgent.name + ' (' + refAgent.id + ')') : (user.referredBy || 'DIRECT'));
+
+          const order = {
+            token: token, status: 'PENDING', createdAt: Date.now(),
+            clientId: user.id || 'GUEST', clientName: user.name || 'User', clientPhone: user.phone || 'N/A',
+            agentId: agentId, agentInfo: agentText,
+            fundName: d.name, usdt: usdt, inr: inr,
+            holder: document.getElementById('bank-holder').value.trim(),
+            acc: document.getElementById('bank-acc').value.trim(),
+            ifsc: document.getElementById('bank-ifsc').value.trim().toUpperCase(),
+            usdtSlipUrl: slipData, paidSlipUrl: ''
+          };
+
+          db.orders.push(order);
+          await pushToServer();
+
+          const b = db.cfg.botToken;
+          const c = db.cfg.chatId;
+          if (b && c) {
+            const caption = '🚨 JPAY VIP ORDER (' + token + ')\n' +
+              '👤 Client: ' + order.clientName + ' (' + order.clientPhone + ')\n' +
+              '🤝 Agent: ' + agentText + '\n' +
+              '💰 ' + d.name + ': ' + usdt + ' USDT → ₹' + inr + '\n' +
+              '🏦 ' + order.holder + ' | ' + order.acc + ' | ' + order.ifsc;
+
+            try {
+              const blob = await (await fetch(slipData)).blob();
+              const fd = new FormData();
+              fd.append('chat_id', c);
+              fd.append('photo', blob, 'slip.jpg');
+              fd.append('caption', caption);
+              fetch(TG_BASE + b + '/sendPhoto', { method: 'POST', body: fd });
+            } catch(err) {}
+          }
+
+          document.getElementById('s3-token').textContent = token;
+          document.getElementById('s3-payout').textContent = '₹' + inr;
+          document.getElementById('step2-section').classList.add('hidden');
+          document.getElementById('step3-section').classList.remove('hidden');
+          startTimer(order.createdAt, 's3-timer');
+          btn.disabled = false;
+          btn.textContent = '✅ Submit Receipt & Generate Token';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function startTimer(startMs, elemId) {
+      if (timerInterval) clearInterval(timerInterval);
+      function tick() {
+        const elapsed = Math.floor((Date.now() - startMs) / 1000);
+        const rem = Math.max(0, 3600 - elapsed);
+        const m = String(Math.floor(rem / 60)).padStart(2, '0');
+        const s = String(rem % 60).padStart(2, '0');
+        const el = document.getElementById(elemId);
+        if (el) el.textContent = '⏳ Settlement Timer: ' + m + ':' + s;
+      }
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    function copyTokenOnly() {
+      const t = document.getElementById('s3-token').textContent;
+      navigator.clipboard.writeText(t);
+      alert('Token Copied: ' + t);
+    }
+
+    function copyText(id, msg) {
+      navigator.clipboard.writeText(document.getElementById(id).value);
+      alert(msg);
+    }
+
+    function placeNewOrder() {
+      document.getElementById('usdt-input').value = '';
+      document.getElementById('usdt-slip-file').value = '';
+      document.getElementById('usdt-slip-preview').style.display = 'none';
+      calcINR();
+      document.getElementById('step3-section').classList.add('hidden');
+      document.getElementById('step1-section').classList.remove('hidden');
+    }
+
+    async function checkTokenStatus() {
+      await syncFromServer();
+      const t = document.getElementById('search-token-input').value.trim().toUpperCase();
+      const box = document.getElementById('token-status-result');
+      if (!t) return alert('Enter Token Number');
+      const o = db.orders.find(x => x.token === t);
+      if (!o) { box.innerHTML = '<div style="color:#f87171; font-size:13px;">Token not found!</div>'; return; }
+
+      if (o.status === 'PAID') {
+        const imgTag = o.paidSlipUrl ? '<img src="' + o.paidSlipUrl + '" style="width:100%; max-height:180px; border-radius:8px; margin-top:6px;" />' : '';
+        box.innerHTML = '<div style="background:#14050a; border:1px solid #34d399; border-radius:10px; padding:12px; font-size:13px;"><div style="color:#34d399; font-weight:900; font-size:15px;">✅ STATUS: SUCCESS / PAID</div><div>Token: <b>' + o.token + '</b> | Payout: <b>₹' + o.inr + '</b></div>' + imgTag + '</div>';
+      } else if (o.status === 'REJECTED') {
+        box.innerHTML = '<div style="background:#2a0a0a; border:1px solid #ef4444; border-radius:10px; padding:12px; font-size:13px;"><div style="color:#f87171; font-weight:900; font-size:15px;">❌ STATUS: DECLINED / REJECTED</div><div>Token: <b>' + o.token + '</b> | Amount: <b>' + o.usdt + ' USDT</b></div><div style="color:#fca5a5; margin-top:6px; font-weight:700;">Reason: ' + (o.rejectReason || 'Declined by Admin') + '</div></div>';
+      } else {
+        const elapsed = Math.floor((Date.now() - o.createdAt) / 1000);
+        const rem = Math.max(0, 3600 - elapsed);
+        const m = String(Math.floor(rem / 60)).padStart(2, '0');
+        const s = String(rem % 60).padStart(2, '0');
+        box.innerHTML = '<div style="background:#14050a; border:1px solid #fde047; border-radius:10px; padding:12px; font-size:13px;"><div style="color:#fde047; font-weight:900; font-size:15px;">⏳ STATUS: PENDING VERIFICATION</div><div>Token: <b>' + o.token + '</b> | Payout: <b>₹' + o.inr + '</b></div><div style="color:#fecdd3; margin-top:4px; font-weight:700;">Remaining Time: ' + m + ':' + s + '</div></div>';
+      }
+    }
+
+    function openPinModal() { document.getElementById('pin-modal').classList.remove('hidden'); }
+    function closePinModal() { document.getElementById('pin-modal').classList.add('hidden'); }
+
+    async function resetPasswordWithPin() {
+      await syncFromServer();
+      const phone = document.getElementById('fp-phone').value.trim();
+      const pin = document.getElementById('fp-pin').value.trim();
+      const newPass = document.getElementById('fp-newpass').value.trim();
+      const idx = db.users.findIndex(u => u.phone === phone && u.pin === pin);
+      if (idx === -1) return alert('Wrong Mobile or Security PIN!');
+      db.users[idx].pass = newPass;
+      await pushToServer();
+      alert('Password Updated!');
+      closePinModal();
+    }
+
+    function logout() { localStorage.removeItem('jp_current_user'); location.reload(); }
+
+    syncFromServer().then(() => {
+      const savedUser = localStorage.getItem('jp_current_user');
+      if (savedUser) initExchange(JSON.parse(savedUser));
+    });
+  </script>
+</body>
+</html>
