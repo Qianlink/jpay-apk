@@ -482,7 +482,7 @@
             '<button class="btn btn-red" onclick="rejectOrder(\'' + o.token + '\')">❌ Reject / Decline Order</button>' +
             '</div></div>';
         }
-        return '<div class="card-item" style="border-color:' + stColor + ';"><div style="display:flex; justify-content:space-between;"><b style="color:#fde047;">Token: ' + o.token + '</b><span style="font-weight:800; color:' + stColor + ';">' + o.status + '</span></div><div><b>Client:</b> ' + o.clientName + ' (' + o.clientPhone + ' / ' + o.clientId + ')</div><div><b>Agent:</b> <span style="color:#fda4af; font-weight:800;">' + o.agentInfo + '</span></div><div><b>Fund:</b> ' + o.fundName + ' | <b>' + o.usdt + ' USDT → ₹' + o.inr + '</b></div><div><b>Bank:</b> ' + o.holder + ' | A/C: ' + o.acc + ' | IFSC: ' + o.ifsc + '</div>' + uSlip + actionBlock + '</div>';
+        return '<div class="card-item" style="border-color:' + stColor + ';"><div style="display:flex; justify-content:space-between;"><b style="color:#fde047;">Token: ' + o.token + '</b><span style="font-weight:800; color:' + stColor + ';">' + o.status + '</span></div><div><b>Client:</b> ' + o.clientName + ' (' + o.clientPhone + ' / ' + o.clientId + ')</div><div><b>Agent:</b> <span style="color:#fda4af; font-weight:800;">' + o.agentInfo + '</span></div><div><b>Fund:</b> ' + o.fundName + ' | <b>' + o.usdt + ' USDT → ₹' + o.inr + '</b></div>'<div><b>Bank:</b> ' + (o.bankName ? o.bankName + ' | ' : '') + o.holder + ' | A/C: ' + o.acc + ' | IFSC: ' + o.ifsc + '</div>' + uSlip + actionBlock + '</div>';
       }).join('');
     }
 
