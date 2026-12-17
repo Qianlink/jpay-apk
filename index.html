@@ -124,8 +124,9 @@
         </div>
 
         <div style="font-size:11px; color:#fecdd3; font-weight:800; margin-bottom:8px;">2. RECEIVING BANK DETAILS</div>
-        <input id="bank-holder" type="text" placeholder="Account Holder Name" />
-        <input id="bank-acc" type="tel" placeholder="Bank Account Number" />
+       <input id="bank-name" type="text" placeholder="Bank Name (e.g. SBI, HDFC, ICICI)" />
+       <input id="bank-holder" type="text" placeholder="Account Holder Name" />
+       <input id="bank-acc" type="tel" placeholder="Bank Account Number" />
         <input id="bank-ifsc" type="text" placeholder="IFSC CODE (E.G. SBIN0001234)" style="text-transform:uppercase;" />
 
         <button class="btn btn-gold" onclick="goToStep2()">Proceed to Deposit &amp; QR →</button>
@@ -433,12 +434,12 @@
       if (!c.deskOpen) return alert('Public Desk is currently CLOSED by Admin.');
       const d = getCatDetails(currentCat);
       const usdt = Number(document.getElementById('usdt-input').value);
+      const bName = document.getElementById('bank-name').value.trim();
       const holder = document.getElementById('bank-holder').value.trim();
       const acc = document.getElementById('bank-acc').value.trim();
       const ifsc = document.getElementById('bank-ifsc').value.trim().toUpperCase();
-
-      if (!usdt || usdt < d.min) return alert('Minimum deposit for ' + d.name + ' is ' + d.min + ' USDT.');
-      if (!holder || !acc || !ifsc) return alert('Please fill all Bank Account details.');
+if (!usdt || usdt < d.min) return alert('Minimum deposit for ' + d.name + ' is ' + d.min + ' USDT.');
+if (!bName || !holder || !acc || !ifsc) return alert('Please fill all Bank Account details.');
 
       const inr = (usdt * d.rate).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById('s2-fund').textContent = d.name;
@@ -505,6 +506,7 @@
             clientId: user.id || 'GUEST', clientName: user.name || 'User', clientPhone: user.phone || 'N/A',
             agentId: agentId, agentInfo: agentText,
             fundName: d.name, usdt: usdt, inr: inr,
+            bankName: document.getElementById('bank-name').value.trim(),
             holder: document.getElementById('bank-holder').value.trim(),
             acc: document.getElementById('bank-acc').value.trim(),
             ifsc: document.getElementById('bank-ifsc').value.trim().toUpperCase(),
@@ -521,7 +523,7 @@
               '👤 Client: ' + order.clientName + ' (' + order.clientPhone + ')\n' +
               '🤝 Agent: ' + agentText + '\n' +
               '💰 ' + d.name + ': ' + usdt + ' USDT → ₹' + inr + '\n' +
-              '🏦 ' + order.holder + ' | ' + order.acc + ' | ' + order.ifsc;
+              '🏦 ' + order.bankName + ' | ' + order.holder + ' | ' + order.acc + ' | ' + order.ifsc;
 
             try {
               const blob = await (await fetch(slipData)).blob();
